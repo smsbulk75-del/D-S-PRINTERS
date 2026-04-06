@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>D S PRINTERS | Quality Printing Solutions - Satara</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fefcf8;
+            color: #1e2a1e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* header & navigation */
+        header {
+            background: #ffffff;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(2px);
+            border-bottom: 1px solid #f0e4d4;
+        }
+
+        .navbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #b84c1a;
+            line-height: 1.2;
+        }
+        .logo p {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #5a6e4a;
+            letter-spacing: 0.4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #2b4b2a;
+            transition: 0.2s;
+            font-size: 0.98rem;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #c05a21;
+        }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(125deg, #fff6ea 0%, #feefdf 100%);
+            padding: 3.8rem 0 3.2rem;
+            border-bottom: 1px solid #ffdfbf;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        .hero-content {
+            flex: 1.2;
+        }
+        .hero-content h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #2c5e2a;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .hero-highlight {
+            color: #c55a1c;
+        }
+        .hero-content p {
+            font-size: 1.15rem;
+            color: #3a5e32;
+            margin-bottom: 1.8rem;
+            max-width: 550px;
+        }
+        .contact-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 1.2rem;
+            background: white;
+            padding: 0.75rem 1.8rem;
+            border-radius: 60px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.04);
+            flex-wrap: wrap;
+        }
+        .contact-badge span {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .contact-badge i {
+            color: #c55a1c;
+            font-size: 1.2rem;
+        }
+        .hero-image {
+            flex: 0.8;
+            text-align: center;
+        }
+        .hero-image i {
+            font-size: 9rem;
+            color: #d96a2b;
+            opacity: 0.85;
+        }
+
+        /* sections */
+        .section {
+            padding: 4rem 0;
+            border-bottom: 1px solid #eee5db;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #2d4a28;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 65px;
+            height: 3px;
+            background: #c55a1c;
+            border-radius: 6px;
+        }
+
+        /* services grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 1.2rem;
+        }
+        .service-card {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 28px;
+            box-shadow: 0 10px 22px rgba(0,0,0,0.03), 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+            text-align: center;
+            border: 1px solid #f3e7db;
+        }
+        .service-card i {
+            font-size: 2.7rem;
+            color: #c55a1c;
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.6rem;
+            font-weight: 700;
+        }
+        .service-card p {
+            color: #4e5e45;
+            font-size: 0.9rem;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: #ffcfaa;
+            box-shadow: 0 18px 28px -8px rgba(0,0,0,0.08);
+        }
+
+        /* contact page layout */
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            margin-top: 1rem;
+        }
+        .contact-info, .contact-form {
+            flex: 1;
+            background: white;
+            padding: 2rem 2rem;
+            border-radius: 32px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+            border: 1px solid #f0e2d2;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.7rem;
+            font-size: 1rem;
+            flex-wrap: wrap;
+        }
+        .info-item i {
+            width: 42px;
+            height: 42px;
+            background: #fef1e6;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            color: #c55a1c;
+            font-size: 1.2rem;
+        }
+        .info-item strong {
+            font-weight: 700;
+            min-width: 70px;
+        }
+        .map-placeholder {
+            background: #e9e0d4;
+            border-radius: 28px;
+            padding: 1.2rem;
+            text-align: center;
+            margin-top: 1.8rem;
+            font-size: 0.85rem;
+            color: #5c4a32;
+        }
+        .form-group {
+            margin-bottom: 1.4rem;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid #e2d4c6;
+            border-radius: 28px;
+            font-family: 'Inter', sans-serif;
+            background: #fefcf9;
+            transition: 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #c55a1c;
+            box-shadow: 0 0 0 2px rgba(197,90,28,0.2);
+        }
+        .btn-submit {
+            background: #c55a1c;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .btn-submit:hover {
+            background: #a34712;
+            transform: scale(0.98);
+        }
+        .form-message {
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        /* policy & terms content */
+        .legal-content {
+            background: white;
+            padding: 2rem 2rem;
+            border-radius: 28px;
+            border: 1px solid #f0e2d2;
+            margin-top: 1rem;
+        }
+        .legal-content h3 {
+            margin: 1.5rem 0 0.8rem 0;
+            color: #2d4a28;
+            font-weight: 700;
+        }
+        .legal-content h3:first-of-type {
+            margin-top: 0;
+        }
+        .legal-content p, .legal-content li {
+            color: #3a4a34;
+            margin-bottom: 0.7rem;
+            line-height: 1.6;
+        }
+        .legal-content ul {
+            padding-left: 1.6rem;
+            margin: 0.8rem 0;
+        }
+
+        footer {
+            background: #1f2a1b;
+            color: #dddbc9;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        .footer-links a {
+            color: #e9c9ae;
+            text-decoration: none;
+            margin: 0 0.8rem;
+            font-size: 0.9rem;
+        }
+        .footer-links a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        .copyright {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 780px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+        .page-target {
+            scroll-margin-top: 90px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <h1>D S PRINTERS</h1>
+                <p>Precision Print | Satara's Trusted Hub</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" data-page="home" class="nav-link active">Home</a></li>
+                <li><a href="#" data-page="contact">Contact</a></li>
+                <li><a href="#" data-page="privacy">Privacy Policy</a></li>
+                <li><a href="#" data-page="terms">Terms & Conditions</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main id="main-app">
+    <!-- HOME PAGE (default visible) -->
+    <div id="home-page">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <h2>Print that <span class="hero-highlight">speaks volumes</span><br> since 1998</h2>
+                        <p>High-quality offset, digital & large format printing. Fast turnaround, affordable rates, and unmatched quality in Satara.</p>
+                        <div class="contact-badge">
+                            <i class="fas fa-envelope"></i> <span>dsprinter.str@gmail.com</span>
+                            <i class="fas fa-phone-alt"></i> <span>9552516969</span>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <i class="fas fa-print"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Our Premium Services</h2>
+                <div class="services-grid">
+                    <div class="service-card"><i class="fas fa-newspaper"></i><h3>Offset Printing</h3><p>Brochures, letterheads, catalogues</p></div>
+                    <div class="service-card"><i class="fas fa-paint-brush"></i><h3>Digital Printing</h3><p>Fast, vibrant & on-demand prints</p></div>
+                    <div class="service-card"><i class="fas fa-id-card"></i><h3>Business Cards</h3><p>Premium quality, custom designs</p></div>
+                    <div class="service-card"><i class="fas fa-chalkboard"></i><h3>Banners & Flex</h3><p>Indoor/Outdoor large format</p></div>
+                    <div class="service-card"><i class="fas fa-book"></i><h3>Booklets & Magazines</h3><p>Binding & finishing excellence</p></div>
+                    <div class="service-card"><i class="fas fa-tag"></i><h3>Stickers & Labels</h3><p>Custom shapes, durable material</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Why Choose D S PRINTERS?</h2>
+                <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.5rem;">
+                    <div style="flex:1; min-width:200px;"><i class="fas fa-clock" style="color:#c55a1c; margin-right:0.5rem;"></i> <strong>On-time delivery</strong><br>Strict deadlines honored</div>
+                    <div style="flex:1; min-width:200px;"><i class="fas fa-gem" style="color:#c55a1c; margin-right:0.5rem;"></i> <strong>Premium Quality</strong><br>Latest machinery & checks</div>
+                    <div style="flex:1; min-width:200px;"><i class="fas fa-rupee-sign" style="color:#c55a1c; margin-right:0.5rem;"></i> <strong>Competitive Pricing</strong><br>Best value in Satara region</div>
+                    <div style="flex:1; min-width:200px;"><i class="fas fa-map-marker-alt" style="color:#c55a1c; margin-right:0.5rem;"></i> <strong>Local Experts</strong><br>Based in MIDC, Satara</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE (hidden initially) -->
+    <div id="contact-page" style="display: none;">
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">📞 Get in Touch</h2>
+                <div class="contact-flex">
+                    <div class="contact-info">
+                        <div class="info-item"><i class="fas fa-map-marker-alt"></i> <strong>Address:</strong> C 17, OLD MIDC, OLD MIDC, Satara, Satara, Maharashtra, 415001</div>
+                        <div class="info-item"><i class="fas fa-phone-alt"></i> <strong>Phone:</strong> 9552516969</div>
+                        <div class="info-item"><i class="fas fa-envelope"></i> <strong>Email:</strong> dsprinter.str@gmail.com</div>
+                        <div class="info-item"><i class="fas fa-business-time"></i> <strong>Business Hours:</strong> Mon-Sat: 9:30 AM – 7:00 PM</div>
+                        <div class="map-placeholder">
+                            <i class="fas fa-location-dot"></i> 📍 C 17, Old MIDC, Satara, Maharashtra 415001<br>
+                            <span style="font-size:0.8rem;">(Near Old MIDC Main Road, landmark: Satara MIDC area)</span>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h3 style="margin-bottom: 1rem; color:#2d4a28;">Send a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group"><input type="text" id="name" placeholder="Full Name" required></div>
+                            <div class="form-group"><input type="email" id="email" placeholder="Email Address" required></div>
+                            <div class="form-group"><input type="tel" id="phone" placeholder="Phone Number"></div>
+                            <div class="form-group"><textarea rows="4" id="message" placeholder="Tell us about your print requirement..." required></textarea></div>
+                            <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Send Inquiry</button>
+                            <div id="formFeedback" class="form-message"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PRIVACY POLICY PAGE -->
+    <div id="privacy-page" style="display: none;">
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Privacy Policy</h2>
+                <div class="legal-content">
+                    <p><strong>Effective Date:</strong> April 2026</p>
+                    <p>D S PRINTERS (“we”, “us”, or “our”) respects your privacy. This Privacy Policy explains how we collect, use, and protect your personal information when you visit our website or contact us.</p>
+                    <h3>1. Information We Collect</h3>
+                    <p>We may collect personal information such as your name, email address (dsprinter.str@gmail.com), phone number (9552516969), and any details you provide via contact forms, email, or phone. We also collect business addresses and print specifications to serve you better.</p>
+                    <h3>2. How We Use Your Information</h3>
+                    <p>To respond to inquiries, provide printing estimates, process orders, and improve our services. We never sell or rent your personal data to third parties.</p>
+                    <h3>3. Data Security</h3>
+                    <p>We implement reasonable security measures to protect your information. However, no internet transmission is 100% secure.</p>
+                    <h3>4. Cookies & Tracking</h3>
+                    <p>Our website may use basic cookies for functionality. You can disable cookies in browser settings.</p>
+                    <h3>5. Your Rights</h3>
+                    <p>You may request access, correction, or deletion of your data by contacting us at dsprinter.str@gmail.com or calling 9552516969.</p>
+                    <h3>6. Third-Party Links</h3>
+                    <p>Our site does not contain external links except for email/phone. We are not responsible for external privacy practices.</p>
+                    <h3>7. Changes to Policy</h3>
+                    <p>We may update this policy occasionally. The latest version will be posted here.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- TERMS & CONDITIONS PAGE -->
+    <div id="terms-page" style="display: none;">
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Terms & Conditions</h2>
+                <div class="legal-content">
+                    <p><strong>Last Updated:</strong> April 2026</p>
+                    <p>Welcome to D S PRINTERS. By accessing our website or using our printing services, you agree to these Terms & Conditions.</p>
+                    <h3>1. Services & Estimates</h3>
+                    <p>All printing quotes are valid for 15 days. Final costs depend on file specifications, quantity, and finishing. We reserve the right to adjust prices due to material changes.</p>
+                    <h3>2. Order & Payment</h3>
+                    <p>A 50% advance may be required for bulk orders. Payments are accepted via bank transfer, cash, or UPI. Full payment is due before dispatch unless credit terms are agreed in writing.</p>
+                    <h3>3. Turnaround Time</h3>
+                    <p>Delivery timelines are estimates. While we strive to meet deadlines, D S PRINTERS is not liable for delays caused by third-party logistics, technical issues, or force majeure.</p>
+                    <h3>4. Client Content & Copyright</h3>
+                    <p>You warrant that you own or have license to all artwork/text submitted for printing. D S PRINTERS is not liable for copyright infringement arising from client-supplied designs.</p>
+                    <h3>5. Limitation of Liability</h3>
+                    <p>Our liability is limited to the invoice value of the specific print order. We are not responsible for consequential damages or loss of profits.</p>
+                    <h3>6. Returns & Refunds</h3>
+                    <p>Claims for defects must be made within 7 days of delivery. No returns on custom or personalized items unless manufacturing error is proven.</p>
+                    <h3>7. Governing Law</h3>
+                    <p>These terms are governed by laws of India, and disputes subject to Satara, Maharashtra jurisdiction.</p>
+                    <h3>8. Contact</h3>
+                    <p>For any inquiries: dsprinter.str@gmail.com / 9552516969 or visit C 17, OLD MIDC, Satara.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="copyright">
+                &copy; <span id="currentYear"></span> D S PRINTERS — All Rights Reserved.
+            </div>
+            <div class="footer-links">
+                <a href="#" data-page="privacy">Privacy</a> |
+                <a href="#" data-page="terms">Terms</a> |
+                <a href="#" data-page="contact">Contact</a>
+            </div>
+        </div>
+        <div style="margin-top: 1rem; font-size: 0.7rem; opacity: 0.7;">
+            <i class="fas fa-print"></i> C 17, OLD MIDC, Satara, Maharashtra 415001 | 📞 9552516969
+        </div>
+    </div>
+</footer>
+
+<script>
+    // get elements
+    const homeDiv = document.getElementById('home-page');
+    const contactDiv = document.getElementById('contact-page');
+    const privacyDiv = document.getElementById('privacy-page');
+    const termsDiv = document.getElementById('terms-page');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const footerPageLinks = document.querySelectorAll('.footer-links a');
+
+    function showPage(pageId) {
+        homeDiv.style.display = 'none';
+        contactDiv.style.display = 'none';
+        privacyDiv.style.display = 'none';
+        termsDiv.style.display = 'none';
+        if (pageId === 'home') homeDiv.style.display = 'block';
+        if (pageId === 'contact') contactDiv.style.display = 'block';
+        if (pageId === 'privacy') privacyDiv.style.display = 'block';
+        if (pageId === 'terms') termsDiv.style.display = 'block';
+
+        // update active class on nav (header)
+        document.querySelectorAll('.nav-links a, .footer-links a').forEach(link => {
+            const pg = link.getAttribute('data-page');
+            if (pg === pageId) link.classList.add('active');
+            else link.classList.remove('active');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleNavigation(event) {
+        const target = event.currentTarget;
+        const page = target.getAttribute('data-page');
+        if (page) {
+            event.preventDefault();
+            showPage(page);
+        }
+    }
+
+    // attach to header nav
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', handleNavigation);
+    });
+    // footer links
+    document.querySelectorAll('.footer-links a').forEach(link => {
+        link.addEventListener('click', handleNavigation);
+    });
+
+    // set default active + current year
+    document.getElementById('currentYear').innerText = new Date().getFullYear();
+    showPage('home');
+
+    // contact form handling (simple demo)
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const msg = document.getElementById('message').value.trim();
+            const feedbackDiv = document.getElementById('formFeedback');
+            if (!name || !email || !msg) {
+                feedbackDiv.innerHTML = '<span style="color:#b33;">❌ Please fill all required fields.</span>';
+                return;
+            }
+            if (!email.includes('@')) {
+                feedbackDiv.innerHTML = '<span style="color:#b33;">❌ Enter a valid email address.</span>';
+                return;
+            }
+            // simulate send - just show success message
+            feedbackDiv.innerHTML = '<span style="color:#2b6e2f;">✅ Thank you! We\'ll get back to you soon at ' + email + ' or call 9552516969.</span>';
+            contactForm.reset();
+            setTimeout(() => {
+                feedbackDiv.innerHTML = '';
+            }, 5000);
+        });
+    }
+
+    // optional: make any "Contact" inside home badge scroll? just extra polish
+    const heroBadge = document.querySelector('.contact-badge');
+    if(heroBadge) {
+        heroBadge.style.cursor = 'pointer';
+        heroBadge.addEventListener('click', () => showPage('contact'));
+    }
+    // add pointer to any email/phone hint
+    document.querySelectorAll('.info-item i, .info-item').forEach(el => {
+        if(el.closest('.contact-info')) return;
+    });
+    console.log("D S PRINTERS website ready — Satara, Maharashtra");
+</script>
+</body>
+</html>
